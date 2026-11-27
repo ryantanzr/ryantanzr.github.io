@@ -1,17 +1,32 @@
 ---
 import Seal from './Seal.astro';
-import { journey } from '../data/site';
+import { study, work } from '../data/site';
 ---
-<ol class="journey">
-  {journey.map((j) => (
-    <li>
-      <Seal mark={j.mark} tone={j.tone} />
-      <div class="j-body">
-        <span class="period">{j.period}</span>
-        <h3>{j.name}</h3>
-        <span class="role">{j.role}</span>
-        <p class="note">{j.note}</p>
+<div class="paths">
+  <div class="grid-paths">
+    <div class="study">
+      <div class="stop study-stop">
+        <Seal mark={study.mark} tone={study.tone} />
+        <div>
+          <span class="period">{study.period}</span>
+          <h3>{study.name}</h3>
+          <span class="role">{study.role}</span>
+          <p class="note">{study.note}</p>
+        </div>
       </div>
-    </li>
-  ))}
-</ol>
+    </div>
+    <ol class="journey" aria-label="Work, running alongside study">
+      {work.map((j) => (
+        <li class="stop">
+          <Seal mark={j.mark} tone={j.tone} />
+          <div>
+            <span class="period">{j.period}</span>
+            <h3>{j.name}</h3>
+            <span class="role">{j.role}</span>
+            <p class="note">{j.note}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>

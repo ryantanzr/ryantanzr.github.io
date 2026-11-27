@@ -205,8 +205,8 @@ An open brush circle (stroke gold, 3.2) holding the lotus, 44-52px, used once be
 ### Hanko monogram seals
 56px rounded squares in bamboo (default), brown or gold, with a Shippori monogram of one or two characters (28 or 21px). One per journey place. Seals carry no lotus.
 
-### Journey (bamboo culm)
-Ordered list over a 12px-wide gradient culm (green to soft green to gold-wash, 0.5 opacity). Each item is a 56px seal column plus body; a brown node bar (22x5) sits between items. Period label, title (1.6rem), gold-ink role, muted note.
+### Journey (two bamboo culms)
+Study and work grow side by side. The work culm is the ordered list over a 12px gradient culm (green to soft green to gold-wash, 0.5 opacity), oldest first: a 56px seal column plus body, a brown node bar between items, period label, title, gold-ink role, muted note. The study culm is brown-and-gold, runs the whole height past the last role and fades at the foot (still ongoing). From a 34rem column they sit side by side (5fr/7fr): the work starts 8rem lower and the study entry is sticky, travelling down its culm. Narrower, study is a slim culm down the left edge with a twig to its seal.
 
 ### Lotus pond contact
 Centred clearing: a 15rem lotus with three slow ripple ellipses, headline, one sentence, primary button.
