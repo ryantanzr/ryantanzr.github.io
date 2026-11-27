@@ -1,0 +1,21 @@
+---
+// A branch of the bodhi tree: heart-shaped leaves with their long drip tips. One has turned gold.
+const leaves = [
+  { x: 58, y: 40, r: 38, s: 0.82 },
+  { x: 108, y: 44, r: -14, s: 1.05 },
+  { x: 150, y: 70, r: 22, s: 0.9, gold: true },
+  { x: 188, y: 74, r: -34, s: 0.98 },
+  { x: 224, y: 104, r: -6, s: 0.72 },
+];
+---
+<svg class="bodhi" viewBox="0 0 260 180" aria-hidden="true" focusable="false">
+  <path class="bd-bough" d="M2 14C40 20 70 24 104 34c34 10 62 28 92 38 12 4 20 14 28 32" />
+  <path class="bd-twig" d="M52 22c4 6 6 12 6 18M104 34c2 3 4 6 4 10M142 52c4 6 8 12 8 18M176 65c6 2 10 5 12 9" />
+  {leaves.map((l) => (
+    <g transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s})`}>
+      <g class="bd-leaf">
+        <use href="#bodhi-leaf" class={l.gold ? 'bd-gold' : 'bd-green'} x="-20" y="-4" width="40" height="66" />
+      </g>
+    </g>
+  ))}
+</svg>

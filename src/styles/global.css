@@ -278,6 +278,15 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
 .about-body p { margin: 0; }
 @media (min-width: 62rem) { .about-body { padding-top: 0.6rem; } }
 
+.reading { margin: 1.25rem 0; padding: 2rem 0; border-block: 1px solid var(--rule); }
+.reading h2 { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.25rem); }
+.reading h3 { font-size: 1.25rem; margin: 1.75rem 0 0.6rem; color: var(--green); }
+.reading ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.reading li { line-height: 1.5; text-wrap: balance; }
+.reading li span { display: block; font-size: 0.92rem; color: var(--muted); }
+.reading .aside { margin-top: 0.6rem; font-size: 0.95rem; color: var(--gold-ink); }
+@media (min-width: 62rem) { .about > .pull { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+
 /* ink dividers + lotus */
 .ink-rule { display: block; width: 100%; max-width: 22rem; height: auto; margin: 1.75rem 0 0; opacity: 0.9; }
 .rule-ink { fill: var(--brown); opacity: 0.55; }
@@ -340,10 +349,48 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
 .hello { text-align: center; display: grid; justify-items: center; gap: 1.25rem; padding-top: 2rem; }
 .hello > h2 { margin-bottom: 0; font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem); }
 .hello p { margin: 0; color: var(--muted); max-width: 28rem; font-size: 1.125rem; text-wrap: balance; }
-.pond { width: 18rem; height: auto; overflow: visible; }
+.clearing { display: flex; align-items: flex-end; justify-content: center; gap: 0.75rem; max-width: 100%; }
+.pond { width: 15rem; min-width: 0; height: auto; overflow: visible; }
 .pond .ripple { fill: none; stroke: var(--green-soft); stroke-width: 1; opacity: 0.5; transform-origin: 120px 66px; }
 .pond .r2 { opacity: 0.32; } .pond .r3 { opacity: 0.18; }
 .pond-lotus .lotus-p { stroke-width: 1.2; }
+
+/* temple marks: a pagoda in the mist, a bodhi branch, a stone lantern, a leaf to close a post.
+   Each appears once on its page, quietly; all drawn from palette variables so dusk carries them along. */
+.g-temple { position: absolute; left: 61%; bottom: 13%; height: 36%; aspect-ratio: 200 / 360; translate: -50% 0; --temple: color-mix(in srgb, var(--green) 40%, var(--bg)); -webkit-mask: linear-gradient(to bottom, #000 62%, transparent 98%); mask: linear-gradient(to bottom, #000 62%, transparent 98%); }
+:root[data-theme='dark'] .g-temple { --temple: color-mix(in srgb, var(--green) 24%, var(--bg)); }
+.g-temple svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pg-stone { fill: var(--temple); }
+.pg-window { fill: var(--bg); opacity: 0.55; }
+:root[data-theme='dark'] .pg-window { fill: var(--gold); opacity: 0.5; }
+/* phones: the pagoda stands in the strip of sky, across from the sun */
+@media (max-width: 47.99rem) { .g-temple { left: 24%; bottom: auto; top: calc(var(--header-h) + 1rem); height: 8rem; } }
+
+.bodhi-blade { fill: inherit; stroke: none; }
+.bodhi-vein { fill: none; stroke: var(--bg); stroke-width: 0.8; stroke-linecap: round; opacity: 0.75; }
+.bodhi { display: none; width: 100%; max-width: 19rem; height: auto; margin-top: 2.5rem; overflow: visible; }
+@media (min-width: 62rem) { .bodhi { display: block; } }
+.bd-bough { fill: none; stroke: var(--brown); stroke-width: 2.6; stroke-linecap: round; opacity: 0.7; }
+.bd-twig { fill: none; stroke: var(--brown); stroke-width: 1.2; stroke-linecap: round; opacity: 0.7; }
+.bd-green { fill: var(--green-soft); }
+.bd-gold { fill: var(--gold); }
+.bd-leaf { transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bd-leaf { animation: sway-leaf 11s ease-in-out infinite alternate; }
+  .bodhi g:nth-of-type(even) .bd-leaf { animation-duration: 8s; animation-direction: alternate-reverse; }
+}
+@keyframes sway-leaf { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }
+
+.lantern { flex: none; width: 4rem; height: auto; margin-right: -2rem; overflow: visible; }
+.ln-stone { fill: color-mix(in srgb, var(--brown) 62%, var(--bg)); }
+.ln-flame { fill: var(--bg); transition: fill 1.7s var(--dusk); }
+.lamp-glow { opacity: 0; transition: opacity 1.7s var(--dusk); }
+.lamp-in { stop-color: var(--sun); stop-opacity: 0.45; }
+.lamp-out { stop-color: var(--sun); stop-opacity: 0; }
+:root[data-theme='dark'] .ln-flame { fill: var(--gold); }
+:root[data-theme='dark'] .lamp-glow { opacity: 1; }
+
+.end-mark { display: block; width: 1.4rem; height: auto; margin: 3.5rem auto 0; fill: var(--gold); }
 
 /* resume page */
 .resume .section { padding-top: 2rem; border-top: 1px solid var(--rule); }

@@ -1,0 +1,24 @@
+---
+// A five-storey pagoda glimpsed through the bamboo. Flat silhouette, no filter: it sits in a large scene.
+const tiers = Array.from({ length: 5 }, (_, i) => ({ y: 62 + i * 52, w: 38 + i * 12, b: 17 + i * 7 }));
+const roof = ({ y, w, b }: { y: number; w: number; b: number }) =>
+  `M${100 - w} ${y + 6}C${100 - w * 0.65} ${y + 13} ${100 - b} ${y + 5} ${100 - b * 0.7} ${y - 6}H${100 + b * 0.7}` +
+  `C${100 + b} ${y + 5} ${100 + w * 0.65} ${y + 13} ${100 + w} ${y + 6}C${100 + w * 0.86} ${y + 19} ${100 + w * 0.55} ${y + 19} ${100 + b} ${y + 18}` +
+  `H${100 - b}C${100 - w * 0.55} ${y + 19} ${100 - w * 0.86} ${y + 19} ${100 - w} ${y + 6}Z`;
+---
+<svg class="pagoda" viewBox="0 0 200 360" preserveAspectRatio="xMidYMax meet" focusable="false">
+  <g class="pg-stone">
+    <path d="M98.5 8h3v50h-3z" />
+    <circle cx="100" cy="9" r="4.5" />
+    <ellipse cx="100" cy="24" rx="7" ry="2.6" />
+    <ellipse cx="100" cy="34" rx="9" ry="2.8" />
+    <ellipse cx="100" cy="44" rx="11" ry="3" />
+    {tiers.map((t) => <rect x={100 - t.b} y={t.y + 16} width={t.b * 2} height="34" />)}
+    {tiers.map((t) => <path d={roof(t)} />)}
+    <path d="M30 320h140l8 16H22zM14 336h172v24H14z" />
+  </g>
+  {/* one arched window to a storey, open to the sky */}
+  <g class="pg-window">
+    {tiers.map((t) => <path d={`M95 ${t.y + 42}v-11a5 5 0 0 1 10 0v11z`} />)}
+  </g>
+</svg>

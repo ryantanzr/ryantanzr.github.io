@@ -111,7 +111,7 @@ The site is a view into a grove: three depths of ink-wash bamboo, mist bands dri
 
 It is calm and sparse. There are no cards and no boxes: structure is carried by hairline rules warmed with gold, by the bamboo culm of the journey, and by whitespace (7rem between sections). Display type is a Japanese-inflected serif, body is a plain humanist sans, and every drawn mark has a brushed, not vector-clean, edge (small marks through an SVG ink filter, the big grove through hand-wobbled geometry). Reading pages (posts, resume) drop the scenery and keep only the palette, type and rules, on a 42-46rem column.
 
-Religious-adjacent motifs (lotus, ensō, bodhi leaf, mala) appear only as small authored marks: seals, dividers, the theme toggle, the footer strand, the contact pond. They are never wallpaper, and no figures or wheel-type symbols are used.
+Religious-adjacent motifs (lotus, ensō, bodhi leaf, mala) appear as small authored marks: seals, dividers, the theme toggle, the footer strand, the contact pond. Temple imagery is quieter still, one of each per page: a pagoda half-seen in the hero mist (beside the name on wide screens, in the sky strip on phones, its windows lit at night), a bodhi branch under the path heading (wide screens only, leaves stirring 3.5 degrees), a stone lantern by the pond that lights in the dark theme, and a gold bodhi leaf closing each post. Never wallpaper, and no figures or wheel-type symbols.
 
 **Key Characteristics:**
 - Mist-green washi ground with a plain translucent fibre-noise tile (`--grain` 0.16 light, 0.03 dark; no blend mode, so scrolling never re-blends the page).
@@ -226,7 +226,7 @@ Rows separated by gold-mixed hairlines, display titles at clamp 1.7-2.25rem; the
 ### Post prose
 42rem column, 1.2rem paragraph gap, bodhi-leaf bullets (`ul` list-style-image, a gold leaf data-URI) with gold-ink markers, blockquotes in display serif with a gold opening quote mark, tables with hairline rows, a TOC in Washi Surface at 8px radius, and a 2px gold reading-progress bar.
 
-Lotus appears only on the ensō, pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker.
+Lotus appears only on the ensō, pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker, the path branch and the post end mark.
 
 ### Callouts
 8px radius, 1px border and 8% tint of the callout colour: note brown, tip bamboo, important gold-ink, warning #8a5a14 (dark #dba14a), caution #8a3b22 (dark #e08a6a); small uppercase title in the same colour.

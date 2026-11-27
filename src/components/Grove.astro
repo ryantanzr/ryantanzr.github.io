@@ -1,4 +1,5 @@
 ---
+import Pagoda from './Pagoda.astro';
 // A bamboo grove at dawn: three depths of ink bamboo, a low sun and drifting mist.
 // The stalks are generated from a fixed seed, so the grove is the same on every build.
 // Every hand-drawn wobble is baked into the geometry here, so the browser never runs an SVG
@@ -137,6 +138,7 @@ const moon = blob(0, 0, 74, 8);
       </svg>
     </div>
     <div class="g-mist g-mist-a"></div>
+    <div class="g-temple"><Pagoda /></div>
     <svg class="g-mid" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" focusable="false">
       <defs><path id="mid-body" d={mid.body} /></defs>
       <g fill="none" stroke-linecap="round">
