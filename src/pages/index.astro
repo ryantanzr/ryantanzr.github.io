@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Grove from '../components/Grove.astro';
-import Enso from '../components/Enso.astro';
 import Journey from '../components/Journey.astro';
 import PostList from '../components/PostList.astro';
 import { site, projects } from '../data/site';
@@ -15,11 +14,12 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>{site.fullName}</h1>
-        <p class="where"><Enso size={44} /><span>Software engineer · Singapore</span></p>
-        <p class="lede">{site.tagline}</p>
+        <p class="where">Software engineer · Singapore</p>
+        {/* the display face has no ā, so its bar is drawn over a plain a; the real spelling is kept for screen readers */}
+        <p class="lede" lang="pi"><span class="sr-only">Appamāda Vagga</span><span aria-hidden="true">Appam<span class="macron">a</span>da Vagga</span></p>
         <div class="btns">
           <a class="btn primary" href="/blog/">Read the blog</a>
-          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn glass" href="#contact">Get in touch</a>
         </div>
       </div>
     </div>

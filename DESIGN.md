@@ -206,8 +206,8 @@ Sticky. Clear over the grove at the top; once scrolled it takes a solid ground-c
 ### Cursor and water drop
 With a mouse or pen the cursor is a small bamboo leaf (tip is the hotspot, no lag) trailing a tapering gold dry-brush stroke that fades in 480ms. Over links and rows a gold ensō opens around the tip; over code and fields the native text cursor returns. Every click or tap lets fall a bamboo-green water drop: bead, six-bead splash, three flattened rings, about 1.15s. Drawn on one canvas that sleeps when empty. Reduced motion keeps the leaf only; forced colours keeps the native cursor.
 
-### Ensō seal
-An open brush circle (stroke gold, 3.2) holding the lotus, 44-52px, used once beside the location line.
+### Hero lines
+Under the name: "Software engineer · Singapore" in tracked, muted Lato capitals, then "Appamāda Vagga" in Shippori Mincho, title case, in the text colour at clamp 1.6-2.15rem. The face has no ā, so a bar is drawn over a plain a (`.macron`) and the true spelling is kept in screen-reader text. No mark sits beside either line.
 
 ### Hanko monogram seals
 56px rounded squares in bamboo (default), brown or gold, with a Shippori monogram of one or two characters (28 or 21px). One per journey place. Seals carry no lotus.
@@ -225,7 +225,7 @@ A 27-bead sagging strand (brown at 0.55 opacity, one gold guru bead at the centr
 40px outlined pill holding a lotus. Open by day; pressed, the outer petals rotate 34deg and mid petals 20deg to close it, outer first (0s), mid (0.18s), heart (0.36s) over 1.7s, and reopen in reverse order. A thin gold ring spreads once from the button (1.8s, scale 1 to 2.4, like a pond ripple). Hover washes gold.
 
 ### Buttons
-Pills with 1px bark-brown outline, 0.65x1.35rem, 0.04em tracking. Primary is bamboo green with on-bamboo text, turning dawn gold with dark ink on hover; secondary hovers to gold wash and gold-ink border. Press nudges 1px.
+Pills with 1px bark-brown outline, 0.65x1.35rem, 0.04em tracking. Primary is bamboo green with on-bamboo text, turning dawn gold with dark ink on hover; secondary hovers to gold wash and gold-ink border. Press nudges 1px. The hero's second button (`.btn.glass`, "Get in touch") is the one glass surface: a soft-green and washi tint over a 10px backdrop blur, gold-tinted on hover, an opaque green tint with no blur when reduced transparency is preferred.
 
 ### Post list and links
 Rows separated by gold-mixed hairlines, display titles at clamp 1.7-2.25rem; the work list uses the same rows, each one clickable as a whole. The section always renders, with an empty-state line when nothing is published. Hairlines in this list and in the work list are gold-tinted. Hovered or focused rows take a 13% gold wash that rises in 0.7s and fades back over 1.6s. Arrows on back, more and external links are drawn masks (no glyph arrows). Links keep a gold 1px underline (2px on hover) and shift to bamboo green; nav links draw a gold underline in 0.8s.
@@ -233,7 +233,7 @@ Rows separated by gold-mixed hairlines, display titles at clamp 1.7-2.25rem; the
 ### Post prose
 42rem column, 1.2rem paragraph gap, bodhi-leaf bullets (`ul` list-style-image, a gold leaf data-URI) with gold-ink markers, blockquotes in display serif with a gold opening quote mark, tables with hairline rows, a TOC in Washi Surface at 8px radius, and a 2px gold reading-progress bar.
 
-Lotus appears only on the ensō, pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker and the post end mark.
+Lotus appears only on the pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker and the post end mark.
 
 ### Callouts
 8px radius, 1px border and 8% tint of the callout colour: note brown, tip bamboo, important gold-ink, warning #8a5a14 (dark #dba14a), caution #8a3b22 (dark #e08a6a); small uppercase title in the same colour.
