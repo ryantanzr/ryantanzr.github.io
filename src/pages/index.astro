@@ -3,8 +3,6 @@ import Base from '../layouts/Base.astro';
 import Grove from '../components/Grove.astro';
 import Enso from '../components/Enso.astro';
 import Journey from '../components/Journey.astro';
-import BodhiBranch from '../components/BodhiBranch.astro';
-import Lantern from '../components/Lantern.astro';
 import PostList from '../components/PostList.astro';
 import { site, projects } from '../data/site';
 import { getPublishedPosts } from '../lib/posts';
@@ -70,7 +68,6 @@ const posts = (await getPublishedPosts()).slice(0, 3);
       <div class="rail">
         <h2>The path so far</h2>
         <p class="muted">Study and work, growing side by side.</p>
-        <BodhiBranch />
       </div>
       <Journey />
     </section>
@@ -99,7 +96,6 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 
     <section class="section hello" id="contact">
       <div class="clearing">
-        <Lantern />
         <svg class="pond" viewBox="0 0 240 90" aria-hidden="true" focusable="false">
           <ellipse class="ripple r1" cx="120" cy="66" rx="30" ry="6" />
           <ellipse class="ripple r2" cx="120" cy="66" rx="30" ry="6" />

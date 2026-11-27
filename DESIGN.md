@@ -111,7 +111,7 @@ The site is a view into a grove: three depths of ink-wash bamboo, mist bands dri
 
 It is calm and sparse. There are no cards and no boxes: structure is carried by hairline rules warmed with gold, by the bamboo culm of the journey, and by whitespace (7rem between sections). Display type is a Japanese-inflected serif, body is a plain humanist sans, and every drawn mark has a brushed, not vector-clean, edge (small marks through an SVG ink filter, the big grove through hand-wobbled geometry). Reading pages (posts, resume) drop the scenery and keep only the palette, type and rules, on a 42-46rem column.
 
-Religious-adjacent motifs (lotus, ensō, bodhi leaf, mala) appear as small authored marks: seals, dividers, the theme toggle, the footer strand, the contact pond. Temple imagery is quieter still, one of each per page: a pagoda half-seen in the hero mist (beside the name on wide screens, in the sky strip on phones, its windows lit at night), a bodhi branch under the path heading (wide screens only, leaves stirring 3.5 degrees), a stone lantern by the pond that lights in the dark theme, and a gold bodhi leaf closing each post. Never wallpaper, and no figures or wheel-type symbols.
+Religious-adjacent motifs (lotus, ensō, bodhi leaf, mala) appear as small authored marks: seals, dividers, the theme toggle, the footer strand, the contact pond. One five-storey pagoda belongs to the hero set piece (`Sanctuary.astro`): large and heavy, behind the middle bamboo and in front of the mist, centred on the same axis as the sun and moon (`--glow-x`), its plinth cut by the foot of the hero (the bottom fade parts around it). It is absent on phones (below 48rem). At dusk its windows, eave lamps, finial and a warm halo come on from the ground up (0.5s to 1.85s delays) and go out together at dawn. Elsewhere only a small stone lantern beside the name in the header (lit in dark), the lotus on the contact pond and a gold bodhi leaf closing each post. Never wallpaper, and no figures or wheel-type symbols.
 
 **Key Characteristics:**
 - Mist-green washi ground with a plain translucent fibre-noise tile (`--grain` 0.16 light, 0.03 dark; no blend mode, so scrolling never re-blends the page).
@@ -206,7 +206,7 @@ An open brush circle (stroke gold, 3.2) holding the lotus, 44-52px, used once be
 56px rounded squares in bamboo (default), brown or gold, with a Shippori monogram of one or two characters (28 or 21px). One per journey place. Seals carry no lotus.
 
 ### Journey (two bamboo culms)
-Study and work grow side by side. The work culm is the ordered list over a 12px gradient culm (green to soft green to gold-wash, 0.5 opacity), oldest first: a 56px seal column plus body, a brown node bar between items, period label, title, gold-ink role, muted note. The study culm is brown-and-gold, runs the whole height past the last role and fades at the foot (still ongoing). From a 34rem column they sit side by side (5fr/7fr): the work starts 8rem lower and the study entry is sticky, travelling down its culm. Narrower, study is a slim culm down the left edge with a twig to its seal.
+Study and work grow side by side on two identical bamboo culms: a 12px green gradient stalk (green to soft green to gold-wash, 0.6 opacity) with brown node collars every 9rem. Both end level and count nodes up from that shared foot, so the collars line up across the pair. The work culm carries the ordered list, oldest first: a 56px seal column plus body, period label, title, gold-ink role, muted note. The study culm is as tall as the work beside it and holds one entry. Both start behind their first seal, so no stub shows above it, and nothing is sticky. From a 34rem column they sit side by side (5fr/7fr) and the work starts 8rem lower. Narrower, study runs down the left edge with a twig to its seal.
 
 ### Lotus pond contact
 Centred clearing: a 15rem lotus with three slow ripple ellipses, headline, one sentence, primary button.
@@ -226,7 +226,7 @@ Rows separated by gold-mixed hairlines, display titles at clamp 1.7-2.25rem; the
 ### Post prose
 42rem column, 1.2rem paragraph gap, bodhi-leaf bullets (`ul` list-style-image, a gold leaf data-URI) with gold-ink markers, blockquotes in display serif with a gold opening quote mark, tables with hairline rows, a TOC in Washi Surface at 8px radius, and a 2px gold reading-progress bar.
 
-Lotus appears only on the ensō, pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker, the path branch and the post end mark.
+Lotus appears only on the ensō, pond, toggle, dividers and footer strand; the bodhi leaf only as the prose list marker and the post end mark.
 
 ### Callouts
 8px radius, 1px border and 8% tint of the callout colour: note brown, tip bamboo, important gold-ink, warning #8a5a14 (dark #dba14a), caution #8a3b22 (dark #e08a6a); small uppercase title in the same colour.
