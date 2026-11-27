@@ -98,10 +98,11 @@ function layer(seed: number, H: number, list: Opts[], wob: Wob) {
   return out;
 }
 
-const W = 1440, H = 900;
+// wide enough that scale follows the hero's height on any screen: wider screens see more grove, not a bigger one
+const W = 2400, H = 900;
 const jitter = rng(41);
-const far = layer(11, H, Array.from({ length: 17 }, (_, i) => ({ x: 20 + i * 88 + jitter() * 40, top: -30 + jitter() * 230, w: 6 + jitter() * 4, lean: (jitter() - 0.5) * 50, gap: 120 + jitter() * 40 })), { a1: 4.5, w1: 190, a2: 2.4, w2: 84, step: 42 });
-const mid = layer(23, H, Array.from({ length: 10 }, (_, i) => ({ x: 60 + i * 150 + jitter() * 70, top: -30 + jitter() * 150, w: 13 + jitter() * 6, lean: (jitter() - 0.5) * 60, leaf: 3, leafLen: 70, gap: 140 + jitter() * 30 })), { a1: 5, w1: 170, a2: 2.8, w2: 74, step: 38 });
+const far = layer(11, H, Array.from({ length: 28 }, (_, i) => ({ x: 20 + i * 88 + jitter() * 40, top: -30 + jitter() * 230, w: 6 + jitter() * 4, lean: (jitter() - 0.5) * 50, gap: 120 + jitter() * 40 })), { a1: 4.5, w1: 190, a2: 2.4, w2: 84, step: 42 });
+const mid = layer(23, H, Array.from({ length: 16 }, (_, i) => ({ x: 60 + i * 150 + jitter() * 70, top: -30 + jitter() * 150, w: 13 + jitter() * 6, lean: (jitter() - 0.5) * 60, leaf: 3, leafLen: 70, gap: 140 + jitter() * 30 })), { a1: 5, w1: 170, a2: 2.8, w2: 74, step: 38 });
 const NEAR: Wob = { a1: 3.6, w1: 130, a2: 2.2, w2: 56, step: 24 };
 const nearL = layer(5, H, [
   { x: 54, top: -40, w: 40, lean: 16, leaf: 4, leafLen: 150, gap: 160 },
@@ -113,8 +114,8 @@ const nearR = layer(9, H, [
   { x: 370, top: 60, w: 24, lean: 12, leaf: 3, leafLen: 120, gap: 150 },
   { x: 290, top: 240, w: 16, lean: -8, leaf: 2, leafLen: 90, gap: 135 },
 ], NEAR);
-const sun = blob(720, 330, 118, 3);
-const moon = blob(720, 290, 74, 8);
+const sun = blob(0, 0, 118, 3);
+const moon = blob(0, 0, 74, 8);
 ---
 <div class="grove" aria-hidden="true">
   <div class="g-deep">
@@ -128,11 +129,11 @@ const moon = blob(720, 290, 74, 8);
       </g>
     </svg>
     <div class="g-sun">
-      <svg class="orb-d" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" focusable="false">
-        <g class="sun-g"><path class="orb" d={sun} /></g>
+      <svg class="orb-d" viewBox="-130 -130 260 260" focusable="false">
+        <path class="orb" d={sun} />
       </svg>
-      <svg class="orb-n" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" focusable="false">
-        <g class="sun-g"><path class="orb" d={moon} /></g>
+      <svg class="orb-n" viewBox="-130 -130 260 260" focusable="false">
+        <path class="orb" d={moon} />
       </svg>
     </div>
     <div class="g-mist g-mist-a"></div>

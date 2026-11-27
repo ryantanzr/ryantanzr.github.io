@@ -56,7 +56,7 @@ Images: drop them in `public/images/blog/` and reference them as `![alt](/images
 - **Supply chain:** CI actions are pinned to commit SHAs, `npm ci --ignore-scripts`, Dependabot (npm + Actions), secret scanning with push protection, and force-push/deletion blocked on `main`.
 - **Admin:** `/admin` (Sveltia CMS, vendored) runs under its own CSP. Use a fine-grained token limited to this repo with a short expiry.
 - **Contact for vulnerabilities:** `/.well-known/security.txt`.
-- **Speed:** about 45 KB for a first visit (HTML+CSS inline, 2 fonts, 2.5 KB of JS); particles load after first paint and are skipped on data-saver/low-end devices and with reduced motion.
+- **Speed:** about 79 KB for a first visit (HTML+CSS inline, 2 fonts, 2.8 KB of gzipped JS); particles load after first paint and are skipped on data-saver/low-end devices and with reduced motion.
 
 ## Deploy
 

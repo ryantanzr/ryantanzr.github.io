@@ -171,7 +171,11 @@ A bamboo-forest palette of mist, bark, leaf and gold, with an exact dark twin. H
 
 ## Layout
 
-Single column at 46rem (`--measure`) for reading, 68rem (`--wide`) for the home page, 1.25rem side gutters. The hero is full-bleed, pulled under the header (margin-top -4.25rem), min-height clamp(36rem, 88svh, 54rem), copy left-aligned on the wrap column from 48rem up and centred below; the sun or moon sits right of centre on desktop (sun offset 250px, glow at 68%) and centred on mobile (offset 0). Sections are 7rem apart (3.25rem mid, 2rem tight). About and journey are two-column splits from 62rem (1.1fr/1fr and 1fr/2fr, gap 5rem; the journey heading is sticky); work is two columns from 46rem. Phones stack everything; near stalks are 13% wide on desktop and 15% at 0.7 opacity on mobile.
+One page axis, shared by every page: a `--wide` 78rem container (gutter `clamp(1.25rem, 4vw, 3rem)`) so the header, home sections, blog, posts and resume all start on the same left edge. From 62rem, `.split` lays headings or rails left and content right (`--cols` 5fr/7fr, gap 4rem); `.rail` is sticky under the header. Home: about, journey, work and writing use the split, contact is centred. Posts keep the back link and the open contents list in the rail and the prose (max 42rem) in the content column; resume section headings sit in the rail. Phones and tablets stack to one column.
+
+The root font size scales with the screen (`clamp(100%, 0.625rem + min(0.45vw, 0.8vh), 137.5%)`), so type, spacing and marks are set in rem. Size new marks in rem, not px.
+
+The hero is full-bleed under the header, min-height clamp(36rem, 92svh, 66rem), copy left-aligned on the wrap column at every width. The sun or moon is its own box placed by percentage (`--glow-x`, `--sun-top`): right of centre from 48rem; below that, top right in its own strip of sky above the name. Sections are `clamp(5rem, 14svh, 9rem)` apart. Framing stalks stay in the margin beside the text column.
 
 ## Elevation & Depth
 
@@ -187,7 +191,13 @@ Soft and organic. Pills (999px) for buttons, chips, badges and the theme toggle;
 ## Components
 
 ### Hero grove
-A decorative, aria-hidden SVG scene: far/mid/near stalks with nodes, two brushed-edge disc orbs, each in its own svg layer (`.orb-d` sun, `.orb-n` moon) driven by `--sun-o/--sun-y/--moon-o/--moon-y` so the sun can sink and the moon rise, a CSS radial-gradient glow div (`.g-glow`, not an SVG halo; 37% height, lifting 3rem at night), two mist bands at 200% width drawn as gradient divs, and near stalks whose top and inside edges fade by mask. All scene layers are filter-free SVG or CSS gradient; no raster assets ship. Copy sits over a radial scrim in ground colour. Name, then ensō and location line (wraps within a 17rem span on mobile), lede, two buttons.
+A decorative, aria-hidden SVG scene: far/mid/near stalks with nodes, two brushed-edge disc orbs, each in its own svg layer (`.orb-d` sun, `.orb-n` moon) inside `.g-sun` so the sun can sink and the moon rise and neither is ever cropped by the screen shape. The far and mid layers are 2400x900, so scale follows hero height and wider screens show more grove, a CSS radial-gradient glow div (`.g-glow`, not an SVG halo; centred on the sun, lifting 3rem at night), two mist bands at 200% width drawn as gradient divs, and near stalks whose top and inside edges fade by mask. All scene layers are filter-free SVG or CSS gradient; no raster assets ship. Copy sits over a radial scrim in ground colour. Name, then ensō and location line (wraps within a 17rem span on mobile), lede, two buttons.
+
+### Header
+Sticky. Clear over the grove at the top; once scrolled it takes a solid ground-colour sheet and a gold-mixed hairline (no shadow). The current page, or Journey while that section is being read, carries the gold underline.
+
+### Cursor and water drop
+With a mouse or pen the cursor is a small bamboo leaf (tip is the hotspot, no lag) trailing a tapering gold dry-brush stroke that fades in 480ms. Over links and rows a gold ensō opens around the tip; over code and fields the native text cursor returns. Every click or tap lets fall a bamboo-green water drop: bead, six-bead splash, three flattened rings, about 1.15s. Drawn on one canvas that sleeps when empty. Reduced motion keeps the leaf only; forced colours keeps the native cursor.
 
 ### Ensō seal
 An open brush circle (stroke gold, 3.2) holding the lotus, 44-52px, used once beside the location line.
@@ -211,7 +221,7 @@ A 27-bead sagging strand (brown at 0.55 opacity, one gold guru bead at the centr
 Pills with 1px bark-brown outline, 0.65x1.35rem, 0.04em tracking. Primary is bamboo green with on-bamboo text, turning dawn gold with dark ink on hover; secondary hovers to gold wash and gold-ink border. Press nudges 1px.
 
 ### Post list and links
-Rows separated by gold-mixed hairlines, display titles at 1.8rem. The section always renders, with an empty-state line when nothing is published. Hairlines in this list and in the work list are gold-tinted. Hovered or focused rows take a 13% gold wash that rises in 0.7s and fades back over 1.6s. Arrows on back, more and external links are drawn masks (no glyph arrows). Links keep a gold 1px underline (2px on hover) and shift to bamboo green; nav links draw a gold underline in 0.8s.
+Rows separated by gold-mixed hairlines, display titles at clamp 1.7-2.25rem; the work list uses the same rows, each one clickable as a whole. The section always renders, with an empty-state line when nothing is published. Hairlines in this list and in the work list are gold-tinted. Hovered or focused rows take a 13% gold wash that rises in 0.7s and fades back over 1.6s. Arrows on back, more and external links are drawn masks (no glyph arrows). Links keep a gold 1px underline (2px on hover) and shift to bamboo green; nav links draw a gold underline in 0.8s.
 
 ### Post prose
 42rem column, 1.2rem paragraph gap, bodhi-leaf bullets (`ul` list-style-image, a gold leaf data-URI) with gold-ink markers, blockquotes in display serif with a gold opening quote mark, tables with hairline rows, a TOC in Washi Surface at 8px radius, and a 2px gold reading-progress bar.
@@ -243,7 +253,7 @@ Grammar: slow ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), damped, ambient; the t
 - **Do** use gold-ink (#7a5710) for any gold that must be read as text on the light ground.
 - **Do** run every new small drawn form through an existing ink filter (`ink-rough-sm`, `ink-dry`) and draw it in palette colours via CSS variables so dark mode follows. Never put an SVG filter (turbulence, displacement, blur) on a large area: it re-rasterises on the CPU (about 0.4s each for the far and mid grove) on every paint and theme change; bake the wobble into the path geometry or use a gradient instead.
 - **Do** keep lotus, ensō, bodhi leaf and mala beads as seals, dividers, the toggle, list markers and the footer strand.
-- **Do** keep durations at or above 0.5s with the grove ease, and wrap any new motion in `prefers-reduced-motion: no-preference`.
+- **Do** keep durations at or above 0.5s with the grove ease (the pointer trail and drop are the one exception, since they answer the hand), and wrap any new motion in `prefers-reduced-motion: no-preference`.
 - **Do** separate with hairlines (1px, gold mixed 45-55% into Reed Line) and whitespace, not boxes.
 
 ### Don't:

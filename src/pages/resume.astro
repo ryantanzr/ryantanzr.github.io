@@ -4,6 +4,7 @@ import InkRule from '../components/InkRule.astro';
 import { site, experience, projects, skills } from '../data/site';
 ---
 <Base title="Resume" description={`Résumé of ${site.fullName}.`}>
+  <div class="resume">
   <div class="post-head">
     <h1>{site.fullName}</h1>
     <p class="muted lede-sm">
@@ -12,30 +13,33 @@ import { site, experience, projects, skills } from '../data/site';
     <InkRule />
   </div>
 
-  <section class="section tight">
-    <h2>Experience</h2>
+  <section class="section tight split">
+    <h2 class="rail">Experience</h2>
+    <div>
     {experience.map((j) => (
       <article class="job">
         <div class="job-head">
-          <h3>{j.role} · <span class="org">{j.org}</span></h3>
+          <h3>{j.role}{'\u00a0'}· <span class="org">{j.org}</span></h3>
           <span class="period">{j.period}</span>
         </div>
         <ul>{j.points.map((pt) => <li>{pt}</li>)}</ul>
       </article>
-    ))}
+    ))}</div>
   </section>
 
-  <section class="section mid">
-    <h2>Achievements</h2>
+  <section class="section mid split">
+    <h2 class="rail">Achievements</h2>
+    <div>
     <p class="m0">
       <strong>Hult Prize 2026 (Assistive Technologies), Founder-in-residence.</strong> Awarded to founders of the top 60
-      student-run start-ups tackling at least one of the 17 UN SDGs, out of 18,000 international applicants.
+      student-run start-ups tackling at least one of the 17 UN SDGs, out of 18,000 international applicants.{' '}
       <a class="ext" rel="noopener noreferrer" href="https://credsverse.com/credentials/7aaa0f41-b807-4cc8-a656-30cec9371df0?preview=1">Credential</a>
-    </p>
+    </p></div>
   </section>
 
-  <section class="section mid">
-    <h2>Education</h2>
+  <section class="section mid split">
+    <h2 class="rail">Education</h2>
+    <div>
     <div class="job-head">
       <h3>National University of Singapore</h3><span class="period">Aug 2023 – Jun 2027</span>
     </div>
@@ -43,11 +47,12 @@ import { site, experience, projects, skills } from '../data/site';
     <p class="muted small m0">
       Coursework: Software Engineering Principles &amp; Practices (event-driven micro-services), Formal Methods for
       Software Engineering, Database System Implementation, Big Data Systems for Data Science, Software Testing.
-    </p>
+    </p></div>
   </section>
 
-  <section class="section mid">
-    <h2>Projects</h2>
+  <section class="section mid split">
+    <h2 class="rail">Projects</h2>
+    <div>
     {projects.map((p) => (
       <article class="job">
         <div class="job-head">
@@ -56,11 +61,13 @@ import { site, experience, projects, skills } from '../data/site';
         <p class="blurb">{p.blurb}</p>
         <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
       </article>
-    ))}
+    ))}</div>
   </section>
 
-  <section class="section mid">
-    <h2>Skills</h2>
-    <dl class="skills">{skills.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  <section class="section mid split">
+    <h2 class="rail">Skills</h2>
+    <div>
+    <dl class="skills">{skills.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl></div>
   </section>
+  </div>
 </Base>

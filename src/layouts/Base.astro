@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap wide">
+      <div class="wrap">
         <a class="brand" href="/">{site.name}</a>
         <nav class="nav" aria-label="Main">
           <a href="/#journey">Journey</a>
@@ -74,9 +74,9 @@ const year = new Date().getFullYear();
     </header>
     <canvas id="fx" aria-hidden="true"></canvas>
     <InkDefs /><main class={bleed ? undefined : 'wrap'} id="main"><slot /></main>
-    <div class="wrap wide"><Beads /></div>
+    <div class="wrap"><Beads /></div>
     <footer class="site-footer">
-      <div class="wrap wide">
+      <div class="wrap">
         <span>© {year} {site.fullName}</span>
         <span class="links">
           <a href={site.github} rel="me noopener noreferrer">GitHub</a>
@@ -85,7 +85,20 @@ const year = new Date().getFullYear();
         </span>
       </div>
     </footer>
+    <canvas class="trail" aria-hidden="true"></canvas>
+    <div class="cursor" aria-hidden="true">
+      <svg class="c-ring" viewBox="0 0 64 64" focusable="false">
+        <path d="M44.5 11.5C38 6.5 28 6 20.5 11 11 17 8 29 13 39c5 10 17 15 27 11 8-3 13-10 13.5-18" />
+      </svg>
+      <svg class="c-leaf" viewBox="0 0 28 28" focusable="false">
+        <path class="c-stem" d="M20 20l5.5 5.5" />
+        <path class="c-blade" d="M2 2C13 4 22.5 11 22 22 11 22.5 4 13 2 2Z" />
+        <path class="c-vein" d="M6 6l14 14" />
+      </svg>
+    </div>
     <script>
+      import '../scripts/header';
+      import '../scripts/cursor';
       import '../scripts/theme';
       import '../scripts/scene';
       import '../scripts/particles';

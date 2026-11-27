@@ -12,7 +12,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 <Base description={site.tagline} bleed>
   <section class="hero">
     <Grove />
-    <div class="wrap wide hero-inner">
+    <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>{site.fullName}</h1>
         <p class="where"><Enso size={44} /><span>Software engineer · Singapore</span></p>
@@ -25,8 +25,8 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     </div>
   </section>
 
-  <div class="wrap wide">
-    <section class="section about" id="about">
+  <div class="wrap">
+    <section class="section split about" id="about">
       <p class="pull">I like software that is quiet: the queues, ledgers and pipelines nobody notices until they fail.</p>
       <div class="about-body">
         <p>
@@ -43,15 +43,15 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     </section>
 
     <section class="section split" id="journey">
-      <div class="split-head">
+      <div class="rail">
         <h2>The path so far</h2>
         <p class="muted">One node for each place I've grown.</p>
       </div>
       <Journey />
     </section>
 
-    <section class="section" id="work">
-      <h2>Things I've made</h2>
+    <section class="section split" id="work">
+      <div class="rail"><h2>Things I've made</h2></div>
       <ul class="work">
         {projects.map((p) => (
           <li>
@@ -63,11 +63,13 @@ const posts = (await getPublishedPosts()).slice(0, 3);
       </ul>
     </section>
 
-    <section class="section" id="writing">
-      <div class="section-head"><h2>Latest writing</h2><a class="more" href="/blog/">All posts</a></div>
-      {posts.length > 0
-        ? <PostList posts={posts} />
-        : <p class="muted m0">Nothing published yet. New writing will land here and in the <a href="/rss.xml">RSS feed</a>.</p>}
+    <section class="section split" id="writing">
+      <div class="rail"><h2>Latest writing</h2><a class="more" href="/blog/">All posts</a></div>
+      <div>
+        {posts.length > 0
+          ? <PostList posts={posts} />
+          : <p class="muted m0">Nothing published yet. New writing will land here and in the <a href="/rss.xml">RSS feed</a>.</p>}
+      </div>
     </section>
 
     <section class="section hello" id="contact">

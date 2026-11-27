@@ -46,6 +46,14 @@ for (const pre of document.querySelectorAll<HTMLElement>('.prose pre')) {
   wrap.append(pre, btn);
 }
 
+// the contents list sits open beside the post on wide screens, folded above it on small ones
+const toc = document.querySelector<HTMLDetailsElement>('.toc');
+if (toc) {
+  const wide = matchMedia('(min-width: 62rem)');
+  toc.open = wide.matches;
+  wide.addEventListener('change', () => (toc.open = wide.matches));
+}
+
 const bar = document.getElementById('progress');
 const article = document.querySelector<HTMLElement>('article');
 if (bar && article && !reduce) {

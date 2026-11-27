@@ -15,9 +15,11 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 <Base title={`#${tag}`} description={`Posts tagged ${tag}`}>
-  <div class="post-head flush">
+  <div class="split listing">
+  <div class="rail">
     <a class="back" href="/blog/">All posts</a>
     <h1>#{tag}</h1>
   </div>
-  <PostList posts={posts} />
+  <div><PostList posts={posts} /></div>
+  </div>
 </Base>
