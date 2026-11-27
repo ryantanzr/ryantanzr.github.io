@@ -58,6 +58,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0.12em"
+  header-name:
+    fontFamily: "Yuji Syuku, Hiragino Mincho ProN, Yu Mincho, serif"
+    fontSize: "1.15em"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0.06em"
 rounded:
   sm: "4px"
   md: "8px"
@@ -116,7 +122,7 @@ Religious-adjacent motifs (lotus, ensō, bodhi leaf, mala) appear as small autho
 **Key Characteristics:**
 - Mist-green washi ground with a plain translucent fibre-noise tile (`--grain` 0.16 light, 0.03 dark; no blend mode, so scrolling never re-blends the page).
 - Gold for light, seals, rules and focus; a separate darker gold-ink for anything that must read as text on light.
-- Shippori Mincho 500 for names and headings, Lato 400/700 for everything else.
+- Shippori Mincho 500 for names and headings, Lato 400/700 for everything else; Yuji Syuku only for ライアン in the header.
 - SVG ink filters on small drawn forms only (seals, ensō, dividers); the grove is filter-free vector with baked wobble; flat tonal depth, one shadow-free surface language.
 - Slow, damped, optional motion: nothing moves faster than 0.5s, the scene breathes over 15-120s.
 
@@ -155,6 +161,7 @@ A bamboo-forest palette of mist, bark, leaf and gold, with an exact dark twin. H
 
 **Display Font:** Shippori Mincho 500 (Hiragino Mincho ProN, Yu Mincho, Noto Serif, serif), self-hosted woff2, single weight.
 **Body Font:** Lato 400 and 700 (system-ui fallback), self-hosted.
+**Header Name:** ライアン in Yuji Syuku (brush calligraphy) at 1.15 times the brand size, self-hosted as a 44 KB katakana slice and used nowhere else. The link is labelled "Ryan Tan, home" and the text is marked `lang="ja"`.
 **Mono:** ui-monospace, SF Mono, Menlo.
 
 **Character:** A brush-calligraphy-adjacent serif for names and quiet statements, set against a neutral sans that stays out of the way. Display never bolds; hierarchy comes from size and the generous 1.7 body leading.
@@ -261,5 +268,5 @@ Grammar: slow ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), damped, ambient; the t
 - **Don't** use gold (#bd9230) as body-size text on light.
 - **Don't** let the ground colour drift from the mist: scrims, bands and fades all use `--bg`.
 - **Don't** use religious figures, wheels or swastika-type symbols, or tile any motif as wallpaper.
-- **Don't** bold or italicise Shippori Mincho, or add a third typeface.
+- **Don't** bold or italicise Shippori Mincho, or add another typeface (Yuji Syuku stays on the header name).
 - **Don't** add inline styles or third-party assets; CSP stays strict and fonts are self-hosted.

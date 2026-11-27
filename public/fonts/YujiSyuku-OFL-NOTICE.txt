@@ -1,0 +1,4 @@
+Yuji Syuku (katakana slice, weight 400)
+Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Self-hosted from the @fontsource/yuji-syuku 5.3.1 package.

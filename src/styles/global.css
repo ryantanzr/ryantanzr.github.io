@@ -1,4 +1,6 @@
 @font-face { font-family: 'Shippori Mincho'; font-weight: 500; font-style: normal; src: url('/fonts/ShipporiMincho-500.woff2') format('woff2'); font-display: swap; }
+/* brush katakana, only for the name in the header */
+@font-face { font-family: 'Yuji Syuku'; font-weight: 400; font-style: normal; src: url('/fonts/YujiSyuku-katakana.woff2') format('woff2'); font-display: swap; unicode-range: U+30A2, U+30A4, U+30E9, U+30F3; }
 @font-face { font-family: 'Lato'; font-weight: 400; font-style: normal; src: url('/fonts/lato-latin-400-normal.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Lato'; font-weight: 700; font-style: normal; src: url('/fonts/lato-latin-700-normal.woff2') format('woff2'); font-display: swap; }
 
@@ -154,6 +156,7 @@ p { text-wrap: pretty; }
 @media (max-width: 23.99rem) { .nav { gap: 0.55rem; } .brand { gap: 0.25rem; font-size: 1.1rem; } .brand .lantern { width: 0.95rem; } }
 @media (max-width: 22rem) { .nav { gap: 0.4rem; font-size: 0.8rem; } .brand { font-size: 0.98rem; gap: 0.2rem; } .brand .lantern { width: 0.7rem; } .nav .theme-btn { width: 2.1rem; height: 2.1rem; } }
 
+.brand [lang='ja'] { font-family: 'Yuji Syuku', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 1.15em; font-weight: 400; letter-spacing: 0.06em; }
 /* theme toggle: a lotus that closes at night and opens by day; a ring spreads from it like a ripple on the pond */
 .theme-btn { position: relative; display: grid; place-items: center; line-height: 1; background: none; border: 1px solid var(--rule); color: var(--gold-ink); border-radius: 999px; flex: none; width: 2.5rem; height: 2.5rem; padding: 0; cursor: pointer; transition: border-color 0.6s var(--ease), color 0.6s var(--ease), background-color 0.6s var(--ease); }
 .theme-btn:hover { border-color: var(--gold); background: var(--gold-wash); }
