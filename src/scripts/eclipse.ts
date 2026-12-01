@@ -19,24 +19,33 @@ if (document.querySelector('.hero')) {
     clearTimeout(idle);
     if (ready()) idle = window.setTimeout(begin, IDLE_MS);
   };
+  // while the tokens fade, elements' own colour transitions stand down, or they restart every frame and trail behind
+  function fade() {
+    clearTimeout(settle);
+    root.dataset.fading = '';
+  }
   function begin() {
     if (!ready()) return;
     spent = true;
-    clearTimeout(settle);
     root.dataset.lunar = ''; // the slow fade applies in both directions
+    fade();
     root.dataset.eclipse = '';
     announce();
+    settle = window.setTimeout(() => delete root.dataset.fading, FADE_MS);
     hold = window.setTimeout(end, HOLD_MS);
   }
   function end() {
+    fade();
     delete root.dataset.eclipse;
     announce();
-    settle = window.setTimeout(() => delete root.dataset.lunar, FADE_MS);
+    settle = window.setTimeout(() => { delete root.dataset.fading; delete root.dataset.lunar; }, FADE_MS);
+    arm(); // someone who moved during the eclipse and then went still has already re-armed it
   }
   function reset() {
     clearTimeout(idle); clearTimeout(hold); clearTimeout(settle);
     delete root.dataset.eclipse;
     delete root.dataset.lunar;
+    delete root.dataset.fading;
     spent = false;
   }
   const activity = () => { spent = false; arm(); };

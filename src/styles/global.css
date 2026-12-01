@@ -94,7 +94,8 @@
 :root { transition: --bg 1.7s var(--dusk), --surface 1.7s var(--dusk), --line 1.7s var(--dusk), --code-bg 1.7s var(--dusk), --accent-soft 1.7s var(--dusk), --gold-wash 1.7s var(--dusk), --sun 1.7s var(--dusk), --halo 1.7s var(--dusk), --leaf 1.7s var(--dusk), --bark 1.7s var(--dusk), --green-soft 1.7s var(--dusk), --scrim 1.7s var(--dusk), --grain 1.7s var(--dusk), --text 0.5s 0.6s var(--dusk), --ink 0.5s 0.6s var(--dusk), --muted 0.5s 0.6s var(--dusk), --accent 0.5s 0.6s var(--dusk), --on-accent 0.5s 0.6s var(--dusk), --gold-ink 0.5s 0.6s var(--dusk), --green 0.5s 0.6s var(--dusk), --brown 0.5s 0.6s var(--dusk), --gold 0.5s 0.6s var(--dusk); }
 /* the lettering changes late and quickly, so it crosses the darkening ground in a moment instead of lingering at grey on grey */
 @media (prefers-reduced-motion: reduce) { :root { transition: --bg 0.6s var(--dusk), --surface 0.6s var(--dusk), --line 0.6s var(--dusk), --code-bg 0.6s var(--dusk), --accent-soft 0.6s var(--dusk), --gold-wash 0.6s var(--dusk), --sun 0.6s var(--dusk), --halo 0.6s var(--dusk), --leaf 0.6s var(--dusk), --bark 0.6s var(--dusk), --green-soft 0.6s var(--dusk), --scrim 0.6s var(--dusk), --grain 0.6s var(--dusk), --text 0.25s 0.2s var(--dusk), --ink 0.25s 0.2s var(--dusk), --muted 0.25s 0.2s var(--dusk), --accent 0.25s 0.2s var(--dusk), --on-accent 0.25s 0.2s var(--dusk), --gold-ink 0.25s 0.2s var(--dusk), --green 0.25s 0.2s var(--dusk), --brown 0.25s 0.2s var(--dusk), --gold 0.25s 0.2s var(--dusk); } }
-:root[data-tween] :is(a, .btn, .chip, .theme-btn, .copy, .post-list li) { transition-property: none; }
+:root[data-tween] :is(a, .btn, .chip, .theme-btn, .copy, .post-list li),
+:root[data-fading] :is(a, .btn, .chip, .theme-btn, .copy, .post-list li, .ln-flame) { transition-property: none; }
 
 * { box-sizing: border-box; }
 /* the whole page is set in rem, so this one line scales type, spacing and marks with the screen.
@@ -279,7 +280,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
   --bg: #1a0807; --surface: #26100e; --line: #4a1f1a; --code-bg: #240f0d; --accent-soft: #3a1713; --gold-wash: #4a1a15;
   --text: #f6ddd3; --ink: #e3bcae; --muted: #bd948a;
   --accent: #e8735a; --on-accent: #1a0807; --green: #e07a62; --green-soft: #8a2f24;
-  --gold: #d9533a; --gold-ink: #f08a6c; --brown: #c77a66; --leaf: #561b16; --bark: #0f0303;
+  --gold: #de5a41; --gold-ink: #f08a6c; --brown: #c77a66; --leaf: #561b16; --bark: #0f0303;
   --sun: #b3261a; --halo: #b3261a;
 }
 :root[data-theme='dark'][data-eclipse] .seal-brown { --seal: #7a2c22; }
@@ -395,7 +396,8 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
 .g-temple svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sc-pagoda { fill: var(--pagoda); }
 .sc-detail { fill: var(--bg); opacity: 0.7; }
-.sc-flame { fill: #f2c14e; transition: fill 4.5s var(--dusk); }
+.sc-flame { fill: #f2c14e; }
+:root[data-lunar] .sc-flame { transition: fill 4.5s var(--dusk); }
 :root[data-theme='dark'] .g-temple .sc-detail { opacity: 0.35; }
 /* dusk lights the lamps one after another from the ground up; at dawn they go out together */
 .lit { opacity: 0; transition: opacity 0.6s var(--dusk); }
