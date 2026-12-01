@@ -102,6 +102,10 @@ if (cursor && canvas && ctx && !forced.matches) {
   };
 
   const draw = (now: number) => {
+    // read every frame: the tokens fade under a moving pointer (day, night, blood moon), so any cached colour goes stale
+    const cs = getComputedStyle(root);
+    gold = cs.getPropertyValue('--gold').trim() || gold;
+    water = cs.getPropertyValue('--green').trim() || water;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     trail = trail.filter((p) => now - p.t < LIFE);
     drops = drops.filter((p) => now - p.t < SPLASH);
@@ -113,11 +117,7 @@ if (cursor && canvas && ctx && !forced.matches) {
   };
 
   const wake = () => {
-    if (raf) return;
-    const cs = getComputedStyle(root);
-    gold = cs.getPropertyValue('--gold').trim() || gold;
-    water = cs.getPropertyValue('--green').trim() || water;
-    raf = requestAnimationFrame(draw);
+    if (!raf) raf = requestAnimationFrame(draw);
   };
 
   const release = (x: number, y: number) => {

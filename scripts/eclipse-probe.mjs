@@ -63,6 +63,14 @@ async function page({ width = 1280, height = 800, reduced = false } = {}) {
   return { ev, mouse, move, wiggle, center, click, until, eclipse, noEclipse, s };
 }
 
+// a sleeping laptop or a dead browser must not leave the run hanging; timings across a sleep are meaningless anyway
+const started = Date.now();
+setInterval(() => {
+  if (Date.now() - started < 300_000) return;
+  console.error('probe timed out after 5 minutes (did the machine sleep?)');
+  chrome.kill(); process.exit(2);
+}, 5000).unref();
+
 const results = [];
 const record = (id, invariant, holds, evidence) => results.push({ id, invariant, verdict: holds === null ? 'INFO' : holds ? 'HOLDS' : 'BROKEN', evidence });
 const paint = (p, key, token) => p.ev(`({painted: __paint.${key}, token: __tok('${token}'), same: __same(__paint.${key}, __tok('${token}'))})`);
@@ -108,6 +116,9 @@ async function rearm() {
   record('R1', 'the eclipse holds for 25s', Math.abs((Date.now() - t0) / 1000 - 25) < 1, `held ${((Date.now() - t0) / 1000).toFixed(1)}s (started ${first}s after load wait)`);
   const again = await p.until('__state().eclipse', 20000);
   record('R2', 'after activity during an eclipse, 10s of stillness afterwards brings another', again !== null, again === null ? 'no eclipse within 20s of stillness' : `came after ${again}s`);
+  await p.noEclipse(); // let the second one run out untouched
+  const loop = await p.until('__state().eclipse', 15000);
+  record('R4', 'an untouched page does not loop from one eclipse into the next', loop === null, loop === null ? 'none within 15s' : `another after ${loop}s`);
   await p.move();
   const c = await p.eclipse();
   record('R3', 'control: activity after the eclipse re-arms it', c !== null && c > 9, `came ${c}s after the nudge`);
