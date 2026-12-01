@@ -272,6 +272,27 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
 .orb-d { opacity: var(--sun-o); transform: translateY(var(--sun-y)); transition: transform 1.7s var(--dusk), opacity 1.5s var(--dusk); }
 .orb-n { opacity: var(--moon-o); transform: translateY(var(--moon-y)); transition: transform 2s 0.2s var(--dusk), opacity 1.5s var(--dusk); }
 
+/* blood moon: after a still spell at night (see eclipse.ts) every colour token drifts to a red palette,
+   and the earth's shadow crosses the moon from the upper right, leaving it a flat red */
+:root[data-lunar] { transition: --bg 4.5s var(--dusk), --surface 4.5s var(--dusk), --line 4.5s var(--dusk), --code-bg 4.5s var(--dusk), --accent-soft 4.5s var(--dusk), --gold-wash 4.5s var(--dusk), --sun 4.5s var(--dusk), --halo 4.5s var(--dusk), --leaf 4.5s var(--dusk), --bark 4.5s var(--dusk), --green-soft 4.5s var(--dusk), --text 4.5s var(--dusk), --ink 4.5s var(--dusk), --muted 4.5s var(--dusk), --accent 4.5s var(--dusk), --on-accent 4.5s var(--dusk), --gold-ink 4.5s var(--dusk), --green 4.5s var(--dusk), --brown 4.5s var(--dusk), --gold 4.5s var(--dusk); }
+:root[data-theme='dark'][data-eclipse] {
+  --bg: #1a0807; --surface: #26100e; --line: #4a1f1a; --code-bg: #240f0d; --accent-soft: #3a1713; --gold-wash: #4a1a15;
+  --text: #f6ddd3; --ink: #e3bcae; --muted: #bd948a;
+  --accent: #e8735a; --on-accent: #1a0807; --green: #e07a62; --green-soft: #8a2f24;
+  --gold: #d9533a; --gold-ink: #f08a6c; --brown: #c77a66; --leaf: #561b16; --bark: #0f0303;
+  --sun: #b3261a; --halo: #b3261a;
+}
+:root[data-theme='dark'][data-eclipse] .seal-brown { --seal: #7a2c22; }
+:root[data-eclipse] .sc-flame { fill: #ff6a45; }
+.orb-b { opacity: 0; clip-path: circle(20% at 95% 30%); transition: opacity 1.2s var(--dusk), clip-path 0s 1.2s; }
+:root[data-lunar] .orb-b { transition: opacity 4.5s var(--dusk), clip-path 0s 4.5s; }
+:root[data-theme='dark'][data-eclipse] .orb-b { opacity: 1; clip-path: circle(84% at 95% 30%); transition: opacity 1.5s var(--dusk), clip-path 7s var(--dusk); }
+.blood { fill: #b3261a; }
+/* no creeping shadow for reduced motion: the colour simply cross-fades */
+@media (prefers-reduced-motion: reduce) {
+  .orb-b, :root[data-lunar] .orb-b, :root[data-theme='dark'][data-eclipse] .orb-b { clip-path: none; transition: opacity 1.5s var(--dusk); }
+}
+
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .btn { display: inline-block; padding: 0.75rem 1.5rem; font-size: 0.95rem; letter-spacing: 0.04em; border: 1px solid var(--brown); border-radius: 999px; text-decoration: none; background: transparent; transition: color 0.5s var(--ease), background-color 0.7s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease); }
 .btn:active { transform: translateY(1px); }
@@ -374,7 +395,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); }
 .g-temple svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sc-pagoda { fill: var(--pagoda); }
 .sc-detail { fill: var(--bg); opacity: 0.7; }
-.sc-flame { fill: #f2c14e; }
+.sc-flame { fill: #f2c14e; transition: fill 4.5s var(--dusk); }
 :root[data-theme='dark'] .g-temple .sc-detail { opacity: 0.35; }
 /* dusk lights the lamps one after another from the ground up; at dawn they go out together */
 .lit { opacity: 0; transition: opacity 0.6s var(--dusk); }

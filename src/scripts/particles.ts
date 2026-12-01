@@ -76,6 +76,13 @@ if (canvas && !reduce && !lowEnd && document.querySelector('.hero')) {
   document.addEventListener('heroview', (e) => { inView = (e as CustomEvent).detail; if (inView) start(); else { stop(); ctx.clearRect(0, 0, w, h); } });
   // the theme tweens for ~1.7s, so read the new colours once it has landed
   document.addEventListener('themechange', (e) => { night = (e as CustomEvent).detail === 'dark'; start(); setTimeout(readColors, 1800); });
+  // the blood moon fades the tokens over 4.5s without a theme change, so follow them while they move
+  let follow = 0;
+  document.addEventListener('eclipsechange', () => {
+    clearInterval(follow);
+    const until = performance.now() + 4800;
+    follow = window.setInterval(() => { readColors(); if (performance.now() > until) clearInterval(follow); }, 200);
+  });
   addEventListener('resize', resize, { passive: true });
   resize();
   start();
